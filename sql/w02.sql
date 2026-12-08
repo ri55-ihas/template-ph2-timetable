@@ -4,16 +4,28 @@
 -- 曜日（day）は数字のまま返してよい
 
 -- 区画7：すべての授業と教室の情報（科目コードの順）
-
+SELECT c.code,c.name,r.code,r.building,r.capacity FROM rooms r INNER JOIN courses c ON r.code = c.room ORDER BY c.code ASC;
 
 -- 区画8：曜日ごとの授業数（曜日の順）
+SELECT
+    CASE day
+        WHEN 1 THEN '月'
+        WHEN 2 THEN '火'
+        WHEN 3 THEN '水'
+        WHEN 4 THEN '木'
+        WHEN 5 THEN '金'
+    END AS 曜日,
+    COUNT(*) AS 授業数
+FROM courses
+GROUP BY day
+ORDER BY day;
 
 
 -- 区画9：建物ごとの授業数と合計単位（建物名の順）
-
+SELECT r.building AS 建物,COUNT(r.building) AS 授業数,SUM(c.credits) AS 合計単位 FROM rooms r INNER JOIN courses c ON r.code = c.room GROUP BY r.building ORDER BY r.building;
 
 -- 区画10：授業を3つ以上担当している教員（授業数の多い順、同数なら名前の順）
-
+SELECT c.teacher AS 担当教員,COUNT(c.teacher) AS 授業数 FROM courses c  GROUP BY c.teacher HAVING COUNT(c.teacher) >= 3 ORDER BY COUNT(c.teacher) DESC,teacher ASC;
 
 -- 区画11：授業が1つも入っていない教室（教室コードの順）
-
+SELECT r.code AS 教室,r.building AS 建物,r.capacity AS 定員 FROM rooms r LEFT JOIN courses c ON r.code = c.room WHERE c.room IS NULL ORDER BY r.code ASC;
