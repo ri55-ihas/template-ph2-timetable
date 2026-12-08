@@ -16,7 +16,7 @@ SELECT
         WHEN 5 THEN '金'
     END AS 曜日,
     COUNT(*) AS 授業数
-FROM courses
+FROM courses c
 GROUP BY day
 ORDER BY day;
 
